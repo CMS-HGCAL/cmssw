@@ -26,6 +26,7 @@
 #include <TDatime.h>
 #include <TFile.h>
 #include <TTree.h>
+#include <TLine.h>
 
 using namespace edm;
 using namespace hgcal::dqm;
@@ -431,6 +432,15 @@ void HGCalFastStreamDQM::bookHistogramsFastStream(DQMStore::IBooker& ibook,
         econdPayloadCassettes_[endcap][layer][cassette] =
             ibook.book1D("econdPayloadCassette_" + std::to_string(cassette), ";ECON-D;Payload", 480, 0, 480);
         hgcal::dqm::addBinLabels(econdWithCBflags, econdQualityCassettes_[endcap][layer][cassette], 2);
+
+        auto* hist = econdQualityCassettes_[endcap][layer][cassette]->getTH2F();
+
+        auto* line = new TLine(0.0, 13.0, nModules, 13.0);
+        line->SetLineColor(kBlack);
+        line->SetLineWidth(2);
+        line->SetBit(kCanDelete);
+
+        hist->GetListOfFunctions()->Add(line);
       }
     }
   }
@@ -619,6 +629,15 @@ void HGCalFastStreamDQM::bookPerFEDComparisonHistograms(DQMStore::IBooker& ibook
                                             0,
                                             necondWithCBflags);
     hgcal::dqm::addBinLabels(econdWithCBflags, econdQualityFEDs_[fedid], 2);
+
+    auto* hist = econdQualityFEDs_[fedid]->getTH2F();
+
+    auto* line = new TLine(0.0, 13.0, nModules, 13.0);
+    line->SetLineColor(kBlack);
+    line->SetLineWidth(2);
+    line->SetBit(kCanDelete);
+
+    hist->GetListOfFunctions()->Add(line);
     for (const auto& [key, mod] : modulesByFED_[fedid])
       econdQualityFEDs_[fedid]->setBinLabel(mod.fedModuleIndex + 1, mod.typecode, 1);
   }
