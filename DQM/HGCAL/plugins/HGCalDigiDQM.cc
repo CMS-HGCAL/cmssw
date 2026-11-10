@@ -227,11 +227,8 @@ void HGCalDigiDQM::analyze(const edm::Event& iEvent, const edm::EventSetup& iSet
     double cmsum = cmm(erx, 0) + cmm(erx, 1);
     uint16_t flags = digi.flags();
     double deltaadc = adc - adcm;
-    if(adc>0)
-      std::cout << adc << " " << tot << " " << flags << " " << (flags == hgcal::DIGI_FLAG::NotAvailable) << std::endl;
+
     if (flags == hgcal::DIGI_FLAG::NotAvailable)
-      continue;
-    if (adc < 0 && tot < 0) //this is impossible to happen
       continue;
 
     // ADC mode
