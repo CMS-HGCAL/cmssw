@@ -175,10 +175,6 @@ uint16_t HGCalUnpacker::parseFEDData(unsigned fedId,
     // parse Capture Block body (ECON-Ds)
     for (uint32_t econdIdx = 0; econdIdx < HGCalMappingModuleIndexer::maxECONDperCB_; econdIdx++) {
       auto econd_pkt_status = (cb_header >> (3 * econdIdx)) & 0b111;
-      econdPacketInfo.view()[ECONDdenseIdx].CBBX() = BXCaptureBlock;
-      econdPacketInfo.view()[ECONDdenseIdx].CBL1A() = L1ACaptureBlock;
-      econdPacketInfo.view()[ECONDdenseIdx].CBOrbit() = OrbitCaptureBlock;
-      econdPacketInfo.view()[ECONDdenseIdx].cm().Zero();
       LogDebug("[HGCalUnpacker]") << "fedId = " << fedId << ", captureblockIdx = " << captureblockIdx
                                   << ", econdIdx = " << econdIdx << ", econd_pkt_status = " << econd_pkt_status;
 
@@ -199,6 +195,9 @@ uint16_t HGCalUnpacker::parseFEDData(unsigned fedId,
                                   << ", econdIdx = " << econdIdx << ", globalECONDIdx = " << (int)globalECONDIdx
                                   << ", econd_pkt_status = " << econd_pkt_status;
       hasActiveCBFlags |= (econd_pkt_status != backend::ECONDPacketStatus::Normal);
+      econdPacketInfo.view()[ECONDdenseIdx].CBBX() = BXCaptureBlock;
+      econdPacketInfo.view()[ECONDdenseIdx].CBL1A() = L1ACaptureBlock;
+      econdPacketInfo.view()[ECONDdenseIdx].CBOrbit() = OrbitCaptureBlock;
 
       //check if packet survived BE selection
       bool pkt_exists =
