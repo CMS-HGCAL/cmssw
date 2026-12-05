@@ -11,6 +11,7 @@
 
 namespace hgcalrechit {
   using Vector32f = Eigen::Matrix<float, 32, 1>;
+  using Vector24f = Eigen::Matrix<float, 24, 1>;
   using Vector8f = Eigen::Matrix<float, 8, 1>;
   using Vector3f = Eigen::Matrix<float, 3, 1>;
   constexpr float TOAtops = 24.41f;
@@ -36,6 +37,12 @@ namespace hgcalrechit {
                       SOA_COLUMN(unsigned char, valid)        // only 1 bit used: if false = mask dead channel
   )
   using HGCalCalibParamSoA = HGCalCalibParamSoALayout<>;
+
+  GENERATE_SOA_LAYOUT(HGCalECONDCalibParamSoALayout,
+                      SOA_COLUMN(Vector24f, CM_slope),  // common mode slope
+                      SOA_COLUMN(Vector24f, CM_ped)     // common mode pedestals
+  )
+  using HGCalECONDCalibParamSoA = HGCalECONDCalibParamSoALayout<>;
 
 }  // namespace hgcalrechit
 

@@ -13,6 +13,7 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
 
     using namespace ::hgcalrechit;
     using HGCalCalibParamDevice = PortableCollection<HGCalCalibParamSoA>;
+    using HGCalECONDCalibParamDevice = PortableCollection<HGCalECONDCalibParamSoA>;
 
   }  // namespace hgcalrechit
 

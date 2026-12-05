@@ -10,6 +10,10 @@ namespace hgcalrechit {
   //   pedestal, CM_slope, CM_ped, BXm1_kappa
   using HGCalCalibParamHost = PortableHostCollection<HGCalCalibParamSoA>;
 
+  // SOA with ECON-D level calibration parametesr in host memory
+  //  CM_slope, CM_ped
+  using HGCalECONDCalibParamHost = PortableHostCollection<HGCalECONDCalibParamSoA>;
+
 }  // namespace hgcalrechit
 
 #endif  // CondFormats_HGCalObjects_interface_HGCalCalibrationParameterHost_h

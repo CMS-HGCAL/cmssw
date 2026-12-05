@@ -22,8 +22,8 @@ namespace hgcaldigi {
   using HGCalDigiSoA = HGCalDigiSoALayout<>;
 
   // pedestal accumulators
-  using VecCM = Eigen::Matrix<double, 12, 1>;
-  using MatCM = Eigen::Matrix<double, 12, 12>;
+  using VecCM = Eigen::Matrix<double, 24, 1>;
+  using MatCM = Eigen::Matrix<double, 24, 24>;
   GENERATE_SOA_LAYOUT(HGCalPedestalAccumulatorsSoALayout,
                       SOA_COLUMN(double, N),   //channel normalization
                       SOA_COLUMN(double, A),   //ADC sum
