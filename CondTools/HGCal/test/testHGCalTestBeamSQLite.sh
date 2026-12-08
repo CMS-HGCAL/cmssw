@@ -19,8 +19,8 @@ cleanup() {
 trap cleanup EXIT
 
 cd "$test_work_dir"
-runTheMatrix.py -w standard -l 77.1 -j 1 -t 1 --nStreams 1 --command="--accelerators cpu"
+runTheMatrix.py -w standard -l 77.3 -j 1 -t 1 --nStreams 1 --command="--accelerators cpu"
 
-workflow_dir="$test_work_dir/77.1_HGCal_TestBeam_SQLite"
+workflow_dir="$test_work_dir/77.3_HGCal_TestBeam_SQLite"
 python3 "$test_dir/checkHGCalTestBeamSQLite.py" "$workflow_dir"
 echo "HGCal test-beam SQLite workflow passed: five payloads and reconstructed events checked."

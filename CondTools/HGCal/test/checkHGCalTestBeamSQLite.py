@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the SQLite tags and real reconstruction output of workflow 77.1."""
+"""Check the SQLite tags and real reconstruction output of workflow 77.3."""
 
 import argparse
 import json

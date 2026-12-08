@@ -1,6 +1,6 @@
 # HGCal test-beam reconstruction with SQLite calibration
 
-Workflow **77.1** contains two cmsRun steps:
+Workflow **77.3** contains two cmsRun steps:
 
 1. `HGCal_TestBeam_WriteSQLite` uses the existing `HGCalCalibrationDBWriter`
    to write the common test-beam `level0_calib_params_test.json` into five tags
@@ -35,7 +35,7 @@ The script creates a fresh temporary directory on every invocation, so it can
 be rerun without deleting previous results. Failed runs are always retained;
 the script prints their directory and the ends of the step logs.
 
-The registered test selects the CPU backend and runs workflow 77.1. It checks
+The registered test selects the CPU backend and runs workflow 77.3. It checks
 the five SQLite tags, payload types, IOVs and stored serializer metadata, then
 requires 10 reconstructed events and an HGCal SoA RecHit product in `step2.root`.
 Its JSON report is written beside the workflow output. This is a reconstruction
@@ -44,8 +44,8 @@ execution test, not a second energy-equality comparison or a central DB test.
 For manual RelVal execution in a dedicated working directory:
 
 ```bash
-runTheMatrix.py -w standard -l 77.1 -j 1 -t 1 --nStreams 1 --command="--accelerators cpu"
-python3 "${CMSSW_BASE}/src/CondTools/HGCal/test/checkHGCalTestBeamSQLite.py" 77.1_HGCal_TestBeam_SQLite
+runTheMatrix.py -w standard -l 77.3 -j 1 -t 1 --nStreams 1 --command="--accelerators cpu"
+python3 "${CMSSW_BASE}/src/CondTools/HGCal/test/checkHGCalTestBeamSQLite.py" 77.3_HGCal_TestBeam_SQLite
 ```
 
 The raw input is the shared test-beam RelVal sample already used by workflow
