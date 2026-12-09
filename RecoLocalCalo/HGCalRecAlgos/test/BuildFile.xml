@@ -11,10 +11,20 @@
 <flags EDM_PLUGIN="1"/>
 <library name="RecoLocalCaloHGCalRecAlgosTestPlugin" file="*.cc">
 </library>
-<library name="RecoLocalCaloHGCalRecAlgosTestPluginAlpaka" file="alpaka/*.cc">
+
+<library name="RecoLocalCaloHGCalRecAlgosTestPluginAlpaka" file="alpaka/HGCal*.cc">
   <use name="alpaka"/>
   <use name="HeterogeneousCore/AlpakaCore"/>
   <use name="HeterogeneousCore/AlpakaInterface"/>
   <flags ALPAKA_BACKENDS="1"/>
   <flags EDM_PLUGIN="1"/>
 </library>
+
+<bin file="alpaka/testPedestalAccumulators.dev.cc" name="HGCalPedestalAccumulatorTesterPlugin">
+  <use name="alpaka"/>
+  <use name="catch2"/>
+  <use name="HeterogeneousCore/AlpakaInterface"/>
+  <flags ALPAKA_BACKENDS="1"/>
+</bin>
+
+<test name="testPedestalAccumulators" command="${LOCALTOP}/test/${SCRAM_ARCH}/HGCalPedestalAccumulatorTesterPluginSerialSync"/>

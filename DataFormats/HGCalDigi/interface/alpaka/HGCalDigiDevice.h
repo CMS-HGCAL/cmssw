@@ -18,6 +18,7 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
 
     // SoA with HGCal Pedestal Accumulators fields in device global memory
     using HGCalPedestalAccumulatorsDevice = PortableCollection<HGCalPedestalAccumulatorsSoA>;
+    using HGCalCMAccumulatorsDevice = PortableCollection<HGCalCMAccumulatorsSoA>;
 
   }  // namespace hgcaldigi
 

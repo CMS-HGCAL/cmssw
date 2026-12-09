@@ -11,6 +11,7 @@ namespace hgcaldigi {
 
   // SoA with HGCal Pedestal Accumulators fields in host memory
   using HGCalPedestalAccumulatorsHost = PortableHostCollection<HGCalPedestalAccumulatorsSoA>;
+  using HGCalCMAccumulatorsHost = PortableHostCollection<HGCalCMAccumulatorsSoA>;
 
 }  // namespace hgcaldigi
 
