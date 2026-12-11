@@ -32,7 +32,7 @@
 class HGCalLayerClusterDQM : public DQMEDAnalyzer {
 public:
   using MonitoredElement_t = hgcal::dqm::HGCalDQMModule;
-  typedef std::pair<uint32_t, uint32_t> MonitoredElementKey_t;
+  using MonitoredElementKey_t = hgcal::dqm::MonitoredElementKey_t;
 
   explicit HGCalLayerClusterDQM(const edm::ParameterSet&);
   ~HGCalLayerClusterDQM() override;
@@ -195,7 +195,7 @@ void HGCalLayerClusterDQM::bookHistograms(DQMStore::IBooker& ibook,
   // bookHistograms runs once per run: rebuild the module map instead of appending to it.
   HGCALMap.clear();
   for (const auto& ele : hgcal::dqm::readoutModules(moduleIndexer, moduleInfo))
-    HGCALMap[ele.endcap][ele.layer][ele.cassette][ele.typecode] = ele;
+    HGCALMap[ele.endcap][ele.plane][ele.cassette][ele.typecode] = ele;
 
   //EndCap Level, no plots just for endcaps!
   for (const auto& endcapPair : HGCALMap) {

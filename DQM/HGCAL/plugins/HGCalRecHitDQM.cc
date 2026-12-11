@@ -27,7 +27,7 @@
 class HGCalRecHitDQM : public DQMEDAnalyzer {
 public:
   using MonitoredElement_t = hgcal::dqm::HGCalDQMModule;
-  typedef std::pair<uint32_t, uint32_t> MonitoredElementKey_t;
+  using MonitoredElementKey_t = hgcal::dqm::MonitoredElementKey_t;
   explicit HGCalRecHitDQM(const edm::ParameterSet&);
   ~HGCalRecHitDQM() override;
 
@@ -202,14 +202,14 @@ void HGCalRecHitDQM::bookHistograms(DQMStore::IBooker& ibook, edm::Run const& ru
   HGCALMap.clear();
   for (const auto& ele : hgcal::dqm::readoutModules(moduleIndexer, moduleInfo)) {
     followedModules_[MonitoredElementKey_t(ele.fedid, ele.modid)] = ele;
-    HGCALMap[ele.endcap][ele.layer][ele.cassette][ele.typecode] = ele;
+    HGCALMap[ele.endcap][ele.plane][ele.cassette][ele.typecode] = ele;
   }
 
   // Per-module <E_nMIPs> vs channel TProfile. Folder must match HGCalDigiDQM's
   // per-module folder (harvester expects avgrechit_nmips alongside avgadc etc).
   for (const auto& [key, ele] : followedModules_) {
     std::string endcapStr = (ele.endcap == 1) ? "Plus" : "Minus";
-    std::string folder = "HGCAL/EndCap_" + endcapStr + "/Layer_" + std::to_string(ele.layer) + "/Cassette_" +
+    std::string folder = "HGCAL/EndCap_" + endcapStr + "/Layer_" + std::to_string(ele.plane) + "/Cassette_" +
                          std::to_string(ele.cassette) + "/(u" + std::to_string(ele.i1) + "-v" + std::to_string(ele.i2) +
                          ") " + ele.typecode;
     ibook.setCurrentFolder(folder);

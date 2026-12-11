@@ -1,8 +1,10 @@
 #ifndef DQM_HGCAL_interface_HGCalDQMCommon_h
 #define DQM_HGCAL_interface_HGCalDQMCommon_h
 
+#include <cstdint>
 #include <map>
 #include <string>
+#include <utility>
 #include <vector>
 #include <nlohmann/json.hpp>
 // The SoA headers pulled in below need Eigen/Core first, or later SoA layouts with Eigen columns fail to compile.
@@ -221,14 +223,33 @@ namespace hgcal {
       std::vector<std::string> error_type_labels_;
     };
 
-    // A DAQ module of the electronics mapping, as used by the DQM clients.
-    // typecode has '-' replaced by '_'; endcap is +1/-1 stored as uint32_t, as the clients use it.
+    // (fedid, modid) key of a module.
+    using MonitoredElementKey_t = std::pair<uint32_t, uint32_t>;
+
+    // A DAQ module of the electronics mapping, shared by the DQM clients and HGCalDQMGeometry.
+    // typecode has '-' replaced by '_'; endcap is +1/-1.
+    // plane : layer number within one endcap (> 0)
+    // layer : signed layer, plane * endcap
+    // i1, i2: module (u, v) or tileboard (ring, iphi) coordinates, can be negative
     // moduleIndex and fedModuleIndex are left for the caller to fill.
     struct HGCalDQMModule {
       std::string typecode;
+      char irot{0};
       bool zside{false}, isSiPM{false};
-      uint32_t layer{0}, i1{0}, i2{0}, nErx{0}, dqmIndex{0}, fedid{0}, modid{0}, econdidx{0}, cassette{0}, endcap{0},
-          moduleIndex{0}, fedModuleIndex{0};
+      std::vector<double> x0y0;
+      int plane{0}, layer{0}, i1{0}, i2{0}, endcap{0};
+      uint32_t nErx{0}, dqmIndex{0}, fedid{0}, modid{0}, econdidx{0}, cassette{0}, moduleIndex{0}, fedModuleIndex{0};
+    };
+
+    // A trigger module of the electronics mapping; same conventions as HGCalDQMModule.
+    struct HGCalDQMTriggerModule {
+      std::string typecode;
+      char irot{0};
+      bool zside{false}, isSiPM{false};
+      std::vector<double> x0y0;
+      int plane{0}, layer{0}, i1{0}, i2{0}, endcap{0};
+      uint32_t nTrLinks{0}, nTrCells{0}, dqmIndex{0}, fedid{0}, modid{0}, econtidx{0}, cassette{0}, moduleIndex{0},
+          fedModuleIndex{0};
     };
 
     // All modules of the mapping, in moduleIndexer.typecodeMap() order.

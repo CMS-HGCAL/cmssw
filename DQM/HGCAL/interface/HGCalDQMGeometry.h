@@ -31,24 +31,9 @@ namespace hgcal {
     // are owned by the plugin; this class does not esConsumes.
     class HGCalDQMGeometry {
     public:
-      using MonitoredElementKey_t = std::pair<uint32_t, uint32_t>;
-
-      struct MonitoredElement_t {
-        std::string typecode;
-        char irot;
-        bool zside, isSiPM;
-        std::vector<double> x0y0;
-        uint32_t plane, layer, i1, i2, nErx, dqmIndex, fedid, modid, econdidx, cassette, endcap, moduleIndex;
-      };
-
-      struct TriggerMonitoredElement_t {
-        std::string typecode;
-        bool zside, isSiPM;
-        char irot;
-        uint32_t plane, i1, i2, nTrLinks, nTrCells, fedid, modid, dqmIndex, econtidx, cassette, moduleIndex, endcap,
-            layer;
-        std::vector<double> x0y0;
-      };
+      using MonitoredElementKey_t = hgcal::dqm::MonitoredElementKey_t;
+      using MonitoredElement_t = hgcal::dqm::HGCalDQMModule;
+      using TriggerMonitoredElement_t = hgcal::dqm::HGCalDQMTriggerModule;
 
       HGCalDQMGeometry(std::string templateDir,
                        std::string geometryTemplate,

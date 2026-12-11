@@ -59,7 +59,7 @@ public:
     bool is2D = false;
   };
 
-  typedef std::pair<uint32_t, uint32_t> MonitoredElementKey_t;
+  using MonitoredElementKey_t = hgcal::dqm::MonitoredElementKey_t;
 
 private:
   void bookHistograms(DQMStore::IBooker&, edm::Run const&, edm::EventSetup const&) override;
@@ -206,9 +206,7 @@ void HGCalFastStreamDQM::analyzeECONDFlags(const edm::Event& iEvent, const edm::
 
   // first fill module level
   for (const auto& [mod, qualityME, payloadME, cmME] : moduleMEs_) {
-    int endcap = mod.endcap;
-    int layer = mod.layer;
-    int directionalLayer = layer * endcap;
+    int directionalLayer = mod.layer;
     int bin_id = mod.moduleIndex;
 
     const uint32_t imod = mod.dqmIndex;  // global/dense module index
@@ -372,11 +370,11 @@ void HGCalFastStreamDQM::bookHistograms(DQMStore::IBooker& ibook, edm::Run const
     const uint32_t fedid = ele.fedid;
     const uint32_t imod = ele.modid;
     const std::string& typecode = ele.typecode;
-    unique_directionallayers.insert(ele.zside ? static_cast<int>(ele.layer) : -static_cast<int>(ele.layer));
+    unique_directionallayers.insert(ele.layer);
 
     // Build hierarchical HGCALMap: endcap -> layer -> cassette -> typecode
     // moduleIndex (bin in the cassette) and fedModuleIndex (bin in the FED) are set before the copies below.
-    auto& cassetteMap = HGCALMap[ele.endcap][ele.layer][ele.cassette];
+    auto& cassetteMap = HGCALMap[ele.endcap][ele.plane][ele.cassette];
     ele.moduleIndex = cassetteMap.size();
     MonitoredElementKey_t key(fedid, imod);
     ele.fedModuleIndex = modulesByFED_[fedid].size();
@@ -440,13 +438,13 @@ void HGCalFastStreamDQM::bookHistogramsFastStream(DQMStore::IBooker& ibook,
   for (const auto& [key, mod] : followedModules_) {
     std::string typecode = mod.typecode;
     int cassette = mod.cassette;
-    int layer = mod.layer;
+    int plane = mod.plane;
     int endcap = mod.endcap;
     int u_coordinate = mod.i1;
     int v_coordinate = mod.i2;
     std::string uvStr = "(u" + std::to_string(u_coordinate) + "-v" + std::to_string(v_coordinate) + ") ";
     std::string endCapStr = endCapKey[endcap];
-    std::string plotFolder = "HGCAL/EndCap_" + endCapStr + "/Layer_" + std::to_string(layer) + "/Cassette_" +
+    std::string plotFolder = "HGCAL/EndCap_" + endCapStr + "/Layer_" + std::to_string(plane) + "/Cassette_" +
                              std::to_string(cassette) + "/" + uvStr + typecode;
     ibook.setCurrentFolder(plotFolder);
 
@@ -459,9 +457,9 @@ void HGCalFastStreamDQM::bookHistogramsFastStream(DQMStore::IBooker& ibook,
     MonitorElement* cmME =
         ibook.bookProfile("cmChannels", typecode + ";Channel; <CM>", ncm, -0.5, ncm - 0.5, 100, 0, 1024, "s");
 
-    MonitorElement* qualityME = econdQualityCassettes_[endcap][layer][cassette];
+    MonitorElement* qualityME = econdQualityCassettes_[endcap][plane][cassette];
     qualityME->setBinLabel(mod.moduleIndex + 1, typecode, 1);
-    moduleMEs_.push_back({mod, qualityME, econdPayloadCassettes_[endcap][layer][cassette], cmME});
+    moduleMEs_.push_back({mod, qualityME, econdPayloadCassettes_[endcap][plane][cassette], cmME});
   }
 
   // Book versus LS plots

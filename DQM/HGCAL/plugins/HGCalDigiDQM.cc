@@ -35,7 +35,7 @@
  * HGCalDQMHarvester (HGCalChannelWorker) turns these into summary plots.
  */
 class HGCalDigiDQM : public DQMEDAnalyzer {
-  typedef std::pair<uint32_t, uint32_t> MonitoredElementKey_t;
+  using MonitoredElementKey_t = hgcal::dqm::MonitoredElementKey_t;
   using MonitoredElement_t = hgcal::dqm::HGCalDQMModule;
 
 public:
@@ -84,7 +84,7 @@ void HGCalDigiDQM::bookModuleHistograms(DQMStore::IBooker& ibook, const Monitore
   // Folder path must match HGCalChannelWorker's expected layout
   // (cassetteFolder + "(u<i1>-v<i2>) " + typecode), otherwise the worker
   // cannot find these MEs and skips the module.
-  std::string folder = "HGCAL/EndCap_" + endcap + "/Layer_" + std::to_string(ele.layer) + "/Cassette_" +
+  std::string folder = "HGCAL/EndCap_" + endcap + "/Layer_" + std::to_string(ele.plane) + "/Cassette_" +
                        std::to_string(ele.cassette) + "/(u" + std::to_string(ele.i1) + "-v" + std::to_string(ele.i2) +
                        ") " + ele.typecode;
 

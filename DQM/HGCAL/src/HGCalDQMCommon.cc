@@ -808,7 +808,8 @@ namespace hgcal {
         ele.zside = modInfo.zside();
         ele.endcap = ele.zside ? 1 : -1;
         ele.isSiPM = modInfo.isSiPM();
-        ele.layer = modInfo.plane();
+        ele.plane = modInfo.plane();
+        ele.layer = ele.plane * ele.endcap;
         ele.i1 = modInfo.i1();
         ele.i2 = modInfo.i2();
         ele.fedid = fedid;
