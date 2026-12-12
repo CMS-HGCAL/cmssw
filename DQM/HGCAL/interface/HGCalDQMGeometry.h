@@ -3,6 +3,7 @@
 
 #include <array>
 #include <cstdint>
+#include <cstdlib>
 #include <map>
 #include <set>
 #include <string>
@@ -81,6 +82,18 @@ namespace hgcal {
       // Stateless geometry utilities.
       static void rotateShape(TGraph* gr, char irot, double offset = 0.0);
       static void translateBin(TGraph* gr, float x0, float y0);
+
+      // CE-E (|layer| <= 26) is double-sided: its even layers are shown mirrored
+      // in x (x -> -x) on both endcaps, so every layer is seen from the same
+      // (vertical) side. CE-H layers are never mirrored. build() already mirrors
+      // module outlines, centers and bounds; workers mirror the cell polygons.
+      static bool isMirrored(int layer) { return std::abs(layer) <= 26 && std::abs(layer) % 2 == 0; }
+      static void mirrorX(TGraph* gr);
+      static void mirrorX(BoundingBox& box);
+      // Title suffix + axis titles for TH2Poly plots: "<note>; x[cm]; y[cm];"
+      static std::string polyAxes(int layer) {
+        return isMirrored(layer) ? " (viewed from vertical); -x [cm]; y [cm];" : "; x [cm]; y [cm];";
+      }
 
     private:
       // Sole open path. Opens on miss, returns cached on hit.

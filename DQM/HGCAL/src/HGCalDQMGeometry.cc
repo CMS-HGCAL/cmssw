@@ -96,6 +96,8 @@ namespace hgcal {
         scope = element.isSiPM
                     ? readModuleChannelScope(moduleTemplateFile(element.typecode, true), element.irot, element.i2)
                     : BoundingBox(-14.f, 14.f, -14.f, 14.f);
+        if (isMirrored(element.plane))
+          mirrorX(scope);
       }
       return scope;
     }
@@ -228,6 +230,17 @@ namespace hgcal {
         gr->SetPoint(i, gr->GetX()[i] + x0, gr->GetY()[i] + y0);
     }
 
+    void HGCalDQMGeometry::mirrorX(TGraph* gr) {
+      if (!gr)
+        return;
+      for (int i = 0; i < gr->GetN(); i++)
+        gr->SetPoint(i, -gr->GetX()[i], gr->GetY()[i]);
+    }
+
+    void HGCalDQMGeometry::mirrorX(BoundingBox& box) {
+      box = BoundingBox(-box.xmax, -box.xmin, box.ymin, box.ymax);
+    }
+
     // ------------------------------------------------------------------------
     //  build(): module positions from the mapping and templates, then plot ranges.
     // ------------------------------------------------------------------------
@@ -295,6 +308,12 @@ namespace hgcal {
         ele.cassette = modInfo.cassette();
         ele.dqmIndex = dqmIndex;
 
+        if (isMirrored(ele.plane)) {
+          mirrorX(module_scopes_[dqmIndex]);
+          mirrorX(binstates_[dqmIndex]);
+          ele.x0y0[0] = -ele.x0y0[0];
+        }
+
         if (ele.isSiPM)
           flag_tileboard_exists_ = true;
 
@@ -338,6 +357,10 @@ namespace hgcal {
           trigEle.layer = trigEle.plane * trigEle.endcap;
           trigEle.x0y0 = readModuleCenter(file, trigEle.isSiPM, trigEle.plane, trigEle.i1, trigEle.i2);
           trigBinstates_[dqmIndex] = readModuleBin(file, trigEle.isSiPM, trigEle.plane, trigEle.i1, trigEle.i2);
+          if (isMirrored(trigEle.plane)) {
+            mirrorX(trigBinstates_[dqmIndex]);
+            trigEle.x0y0[0] = -trigEle.x0y0[0];
+          }
 
           MonitoredElementKey_t key(fedid, imod);
           TrigHGCALMap_[trigEle.endcap][trigEle.plane][trigEle.cassette].insert(key);

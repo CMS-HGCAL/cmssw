@@ -92,7 +92,7 @@ namespace hgcal {
             float ymax = corners_layer.at(layer)[3];
             hexPlotsFastStream_[plotKey][layer] =
                 ibooker.book2DPoly("hex_" + plotKey + layerStr,
-                                   layerStr + "; x[cm]; y[cm];" + getPlotTitle(plotKey),
+                                   layerStr + HGCalDQMGeometry::polyAxes(layer) + getPlotTitle(plotKey),
                                    xmin,
                                    xmax,
                                    ymin,

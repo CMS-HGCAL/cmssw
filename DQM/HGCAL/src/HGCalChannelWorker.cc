@@ -115,7 +115,7 @@ namespace hgcal {
 
           for (auto const& variable : layerVariables) {
             hexLayer_[layer][variable] = ibooker.book2DPoly("module_" + variable + layerTag,
-                                                            layerStr + "; x[cm]; y[cm];" + SummaryLabel.at(variable),
+                                                            layerStr + HGCalDQMGeometry::polyAxes(layer) + SummaryLabel.at(variable),
                                                             cornersL[0],
                                                             cornersL[1],
                                                             cornersL[2],
@@ -136,7 +136,7 @@ namespace hgcal {
               std::string const& variable = variables_[vi];
               hexCassette_[layer][cassette][vi] =
                   ibooker.book2DPoly("hex_" + variable + layerTag,
-                                     layerStr + "; x[cm]; y[cm];" + SummaryLabel.at(variable),
+                                     layerStr + HGCalDQMGeometry::polyAxes(layer) + SummaryLabel.at(variable),
                                      cornersC[0],
                                      cornersC[1],
                                      cornersC[2],
@@ -173,7 +173,7 @@ namespace hgcal {
 
               plots[enumIDX_avgcm] =
                   ibooker.book2DPoly("hex_avgcm" + tag,
-                                     typecode + "; x[cm]; y[cm];" + getLabelForSummaryIndex(SummaryIndices_t::CMAVG),
+                                     typecode + HGCalDQMGeometry::polyAxes(layer) + getLabelForSummaryIndex(SummaryIndices_t::CMAVG),
                                      xmin,
                                      xmax,
                                      ymin,
@@ -181,7 +181,7 @@ namespace hgcal {
 
               plots[enumIDX_avgadc] =
                   ibooker.book2DPoly("hex_avgadc" + tag,
-                                     typecode + "; x[cm]; y[cm];" + getLabelForSummaryIndex(SummaryIndices_t::PEDESTAL),
+                                     typecode + HGCalDQMGeometry::polyAxes(layer) + getLabelForSummaryIndex(SummaryIndices_t::PEDESTAL),
                                      xmin,
                                      xmax,
                                      ymin,
@@ -189,7 +189,7 @@ namespace hgcal {
 
               plots[enumIDX_stdadc] =
                   ibooker.book2DPoly("hex_stdadc" + tag,
-                                     typecode + "; x[cm]; y[cm];" + getLabelForSummaryIndex(SummaryIndices_t::NOISE),
+                                     typecode + HGCalDQMGeometry::polyAxes(layer) + getLabelForSummaryIndex(SummaryIndices_t::NOISE),
                                      xmin,
                                      xmax,
                                      ymin,
@@ -197,7 +197,7 @@ namespace hgcal {
 
               plots[enumIDX_deltaadc] = ibooker.book2DPoly(
                   "hex_deltaadc" + tag,
-                  typecode + "; x[cm]; y[cm];" + getLabelForSummaryIndex(SummaryIndices_t::DELTAPEDESTAL),
+                  typecode + HGCalDQMGeometry::polyAxes(layer) + getLabelForSummaryIndex(SummaryIndices_t::DELTAPEDESTAL),
                   xmin,
                   xmax,
                   ymin,
@@ -205,7 +205,7 @@ namespace hgcal {
 
               plots[enumIDX_avgtoa] =
                   ibooker.book2DPoly("hex_avgtoa" + tag,
-                                     typecode + "; x[cm]; y[cm];" + getLabelForSummaryIndex(SummaryIndices_t::TOAAVG),
+                                     typecode + HGCalDQMGeometry::polyAxes(layer) + getLabelForSummaryIndex(SummaryIndices_t::TOAAVG),
                                      xmin,
                                      xmax,
                                      ymin,
@@ -213,18 +213,18 @@ namespace hgcal {
 
               plots[enumIDX_avgtot] =
                   ibooker.book2DPoly("hex_avgtot" + tag,
-                                     typecode + "; x[cm]; y[cm];" + getLabelForSummaryIndex(SummaryIndices_t::TOTAVG),
+                                     typecode + HGCalDQMGeometry::polyAxes(layer) + getLabelForSummaryIndex(SummaryIndices_t::TOTAVG),
                                      xmin,
                                      xmax,
                                      ymin,
                                      ymax);
 
               plots[enumIDX_occupancy] = ibooker.book2DPoly(
-                  "hex_occupancy" + tag, typecode + "; x[cm]; y[cm];Occupancy", xmin, xmax, ymin, ymax);
+                  "hex_occupancy" + tag, typecode + HGCalDQMGeometry::polyAxes(layer) + "Occupancy", xmin, xmax, ymin, ymax);
 
               plots[enumIDX_avgmips] =
                   ibooker.book2DPoly("hex_avgmips" + tag,
-                                     typecode + "; x[cm]; y[cm];" + getLabelForSummaryIndex(SummaryIndices_t::NMIPSAVG),
+                                     typecode + HGCalDQMGeometry::polyAxes(layer) + getLabelForSummaryIndex(SummaryIndices_t::NMIPSAVG),
                                      xmin,
                                      xmax,
                                      ymin,
@@ -232,17 +232,17 @@ namespace hgcal {
 
               plots[enumIDX_stdmips] =
                   ibooker.book2DPoly("hex_stdmips" + tag,
-                                     typecode + "; x[cm]; y[cm];" + getLabelForSummaryIndex(SummaryIndices_t::NMIPSSTD),
+                                     typecode + HGCalDQMGeometry::polyAxes(layer) + getLabelForSummaryIndex(SummaryIndices_t::NMIPSSTD),
                                      xmin,
                                      xmax,
                                      ymin,
                                      ymax);
 
               plots[enumIDX_toaoccupancy] = ibooker.book2DPoly(
-                  "hex_toaoccupancy" + tag, typecode + "; x[cm]; y[cm];TOA Occupancy", xmin, xmax, ymin, ymax);
+                  "hex_toaoccupancy" + tag, typecode + HGCalDQMGeometry::polyAxes(layer) + "TOA Occupancy", xmin, xmax, ymin, ymax);
 
               plots[enumIDX_totoccupancy] = ibooker.book2DPoly(
-                  "hex_totoccupancy" + tag, typecode + "; x[cm]; y[cm];TOT Occupancy", xmin, xmax, ymin, ymax);
+                  "hex_totoccupancy" + tag, typecode + HGCalDQMGeometry::polyAxes(layer) + "TOT Occupancy", xmin, xmax, ymin, ymax);
             }
           }
         }
@@ -408,6 +408,8 @@ namespace hgcal {
                   ++deltaIdx;
 
                 HGCalDQMGeometry::rotateShape(gr, irot, angleOffset);
+                if (HGCalDQMGeometry::isMirrored(layer))
+                  HGCalDQMGeometry::mirrorX(gr);  // x0 is already mirrored by the geometry
 
                 unsigned const eRx = static_cast<unsigned>(iobj / 39);
                 unsigned chIdx = iobj - eRx * 2;

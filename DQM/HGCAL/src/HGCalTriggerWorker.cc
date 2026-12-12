@@ -49,21 +49,21 @@ namespace hgcal {
 
           hexTriggerLayer_[layer][BX + "_energy"] =
               ibooker.book2DPoly(BX + "_energy",
-                                 BX + "_energy_layer_" + std::to_string(std::abs(layer)) + ";x[cm];y[cm];Count",
+                                 BX + "_energy_layer_" + std::to_string(std::abs(layer)) + HGCalDQMGeometry::polyAxes(layer) + "Count",
                                  xmin,
                                  xmax,
                                  ymin,
                                  ymax);
           hexTriggerLayer_[layer][BX + "_rms_energy"] =
               ibooker.book2DPoly(BX + "_rms_energy",
-                                 BX + "_rms_energy_layer_" + std::to_string(std::abs(layer)) + ";x[cm];y[cm];Count",
+                                 BX + "_rms_energy_layer_" + std::to_string(std::abs(layer)) + HGCalDQMGeometry::polyAxes(layer) + "Count",
                                  xmin,
                                  xmax,
                                  ymin,
                                  ymax);
           hexTriggerLayer_[layer][BX + "_occupancy"] =
               ibooker.book2DPoly(BX + "_occupancy",
-                                 BX + "_occupancy_layer_" + std::to_string(std::abs(layer)) + ";x[cm];y[cm];Count",
+                                 BX + "_occupancy_layer_" + std::to_string(std::abs(layer)) + HGCalDQMGeometry::polyAxes(layer) + "Count",
                                  xmin,
                                  xmax,
                                  ymin,
@@ -80,21 +80,21 @@ namespace hgcal {
 
             hexTriggerCassette_[layer][cassette][BX + "_energy"] =
                 ibooker.book2DPoly(BX + "_energy",
-                                   BX + "_energy_cassette_" + std::to_string(cassette) + ";x[cm];y[cm];Count",
+                                   BX + "_energy_cassette_" + std::to_string(cassette) + HGCalDQMGeometry::polyAxes(layer) + "Count",
                                    xmin_,
                                    xmax_,
                                    ymin_,
                                    ymax_);
             hexTriggerCassette_[layer][cassette][BX + "_rms_energy"] =
                 ibooker.book2DPoly(BX + "_rms_energy",
-                                   BX + "_rms_energy_cassette_" + std::to_string(cassette) + ";x[cm];y[cm];Count",
+                                   BX + "_rms_energy_cassette_" + std::to_string(cassette) + HGCalDQMGeometry::polyAxes(layer) + "Count",
                                    xmin_,
                                    xmax_,
                                    ymin_,
                                    ymax_);
             hexTriggerCassette_[layer][cassette][BX + "_occupancy"] =
                 ibooker.book2DPoly(BX + "_occupancy",
-                                   BX + "_occupancy_cassette_" + std::to_string(cassette) + ";x[cm];y[cm];Count",
+                                   BX + "_occupancy_cassette_" + std::to_string(cassette) + HGCalDQMGeometry::polyAxes(layer) + "Count",
                                    xmin_,
                                    xmax_,
                                    ymin_,
@@ -112,11 +112,11 @@ namespace hgcal {
           ibooker.setCurrentFolder(TriggerFolder + endcapFolder + layerFolder + cassetteFolder + moduleFolder);
 
           hexTriggerPlots_[trModule.typecode][BX + "_energy"] = ibooker.book2DPoly(
-              BX + "_energy", BX + "_energy_" + trModule.typecode + ";x[cm];y[cm];Counts", -14, 14, -14, 14);
+              BX + "_energy", BX + "_energy_" + trModule.typecode + HGCalDQMGeometry::polyAxes(trModule.plane) + "Counts", -14, 14, -14, 14);
           hexTriggerPlots_[trModule.typecode][BX + "_rms_energy"] = ibooker.book2DPoly(
-              BX + "_rms_energy", BX + "_rms_energy_" + trModule.typecode + ";x[cm];y[cm];Counts", -14, 14, -14, 14);
+              BX + "_rms_energy", BX + "_rms_energy_" + trModule.typecode + HGCalDQMGeometry::polyAxes(trModule.plane) + "Counts", -14, 14, -14, 14);
           hexTriggerPlots_[trModule.typecode][BX + "_occupancy"] = ibooker.book2DPoly(
-              BX + "_occupancy", BX + "_occupancy_" + trModule.typecode + ";x[cm];y[cm];Counts", -14, 14, -14, 14);
+              BX + "_occupancy", BX + "_occupancy_" + trModule.typecode + HGCalDQMGeometry::polyAxes(trModule.plane) + "Counts", -14, 14, -14, 14);
         }
       }
 
@@ -231,6 +231,8 @@ namespace hgcal {
                 if (!inGlobalCoordinates) {
                   HGCalDQMGeometry::rotateShape(TCBin, trModule.irot, angleOffset);
                 }
+                if (HGCalDQMGeometry::isMirrored(layer))
+                  HGCalDQMGeometry::mirrorX(TCBin);  // x0 is already mirrored by the geometry
 
                 uint32_t i_BX(0);
                 for (const std::string& BX : BXlist_) {
