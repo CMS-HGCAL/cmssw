@@ -27,7 +27,8 @@ def setupConditionsForSep2024TB(process):
     process.load(f"Configuration.Geometry.GeometryExtendedRun4D104_cff")
     from Geometry.HGCalMapping.hgcalmapping_cff import customise_hgcalmapper
     process = customise_hgcalmapper(
-        process, modules='Geometry/HGCalMapping/data/ModuleMaps/modulelocator_P5v1.txt')
+        process, modules='Geometry/HGCalMapping/data/ModuleMaps/modulelocator_P5v1.txt',
+        trigger=False)
 
     process.hgcalConfigESProducer = cms.ESSource(
         "HGCalConfigurationESProducer", bePassthroughMode=cms.int32(-1),

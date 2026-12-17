@@ -24,7 +24,7 @@ process.maxEvents = cms.untracked.PSet(
 # electronics mapping
 from Geometry.HGCalMapping.hgcalmapping_cff import customise_hgcalmapper
 kwargs = { k: getattr(options,k) for k in ['modules','sicells','sipmcells','offsetfile'] if getattr(options,k)!='' }
-process = customise_hgcalmapper(process, **kwargs)
+process = customise_hgcalmapper(process, trigger=False, **kwargs)
 
 # ageing conditions
 from SimCalorimetry.HGCalSimAlgos.hgcal_ageing_byalgo_cfi import customise_hgcal_ageing_byalgo_startup
