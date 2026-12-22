@@ -20,21 +20,26 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
   struct HGCalPedestalAccumulatorKernel_regress {
     ALPAKA_FN_ACC void operator()(Acc1D const& acc1d,
                                   HGCalPedestalAccumulatorsDevice::ConstView &accums,
-                                  HGCalPedestalParamDevice::View &pedParam) const {
+                                  HGCalPedestalParamDevice::View &pedParam,
+                                  HGCalCMPedestalParamDevice::View &cmpedParam) const {
 
       for (auto idx : uniform_elements(acc1d, accums.metadata().size())) {
         auto acc = accums[idx];
         if (acc.N() <= 0.) continue;
+        auto p = pedParam[idx];
 
         //pedestal and noise from the first two moments of the ADC distribution
         p.p = acc.A() / acc.N();
         auto deltaA = acc.AA() / acc.N() - p.p * p.p;
-        auto sgnA = deltaA<0 : -1 : 1;
+        auto sgnA = deltaA<0 ? -1 : 1;
         p.noise = sgnA*std::sqrt(fabs(deltaA));
 
         //common mode pedestal and noise
-        p.cm_p = acc.C() / acc.N();
-        p.cm_noise = (acc.CC().diagonal() / acc.N() - p.cm_p.cwiseProduct(p.cm_p)).cwiseMax(0.).cwiseSqrt();
+        //move this to another kernel first
+        auto pcm = cmpedParam[jdx];
+        pcm.cm_p = acc.C() / acc.N();
+        //check if elements are positive if not ascribe sign on final noise value and take the absolute
+        pcm.cm_noise = (acc.CC().diagonal() / acc.N() - p.cm_p.cwiseProduct(p.cm_p)).cwiseMax(0.).cwiseSqrt();
 
         //multivariate regression of ADC on all CM channels: beta = cov(CM)^-1 * cov(ADC,CM)
         const VecCM cov = acc.AC() / acc.N() - p.p * p.cm_p;
@@ -42,6 +47,7 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
 
         //select CM channels with positive variance
         const VecCM var = cmCov.diagonal();
+        //FIXME: selection should not rely on vectors
         std::vector<int> good;
         for (int j = 0; j < static_cast<int>(maxCM); ++j) {
             if (var[j] > 0.) good.push_back(j);
