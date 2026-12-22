@@ -17,7 +17,6 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
   using namespace cms::alpakatools;
 
   // @short accumulate pedestal sums per channel
-  /* FIXME
   struct HGCalPedestalAccumulatorKernel_regress {
     ALPAKA_FN_ACC void operator()(Acc1D const& acc1d,
                                   HGCalPedestalAccumulatorsDevice::ConstView &accums,
@@ -25,11 +24,13 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
 
       for (auto idx : uniform_elements(acc1d, accums.metadata().size())) {
         auto acc = accums[idx];
-         if (acc.N() <= 0.) continue;
+        if (acc.N() <= 0.) continue;
 
-          //pedestal and noise from the first two moments of the ADC distribution
+        //pedestal and noise from the first two moments of the ADC distribution
         p.p = acc.A() / acc.N();
-        p.noise = std::sqrt(std::max(0., acc.AA() / acc.N() - p.p * p.p));
+        auto deltaA = acc.AA() / acc.N() - p.p * p.p;
+        auto sgnA = deltaA<0 : -1 : 1;
+        p.noise = sgnA*std::sqrt(fabs(deltaA));
 
         //common mode pedestal and noise
         p.cm_p = acc.C() / acc.N();
@@ -61,7 +62,7 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
                   
       }
     }
-  };*/
+  };
 
 
   // 
